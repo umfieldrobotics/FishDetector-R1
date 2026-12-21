@@ -3,12 +3,10 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="description"
-    content="FishDetector-R1: Unified MLLM-Based Framework with Reinforcement Fine-Tuning for Weakly Supervised Fish Detection, Segmentation, and Counting">
-  <meta name="keywords" content="FishDetector-R1">
+  <meta name="description" content="FishDetector-R1: Reinforcement-Tuned MLLMs for Annotation-Efficient Underwater Fish Monitoring via Weakly Supervised Detection and Segmentation">
+  <meta name="keywords" content="FishDetector-R1, MLLM, SAM 2, RLVR, weakly supervised, underwater fish detection">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>🐟FishDetector-R1: Unified MLLM-Based Framework with Reinforcement Fine-Tuning for Weakly Supervised Fish
-    Detection, Segmentation, and Counting</title>
+  <title>🐟FishDetector-R1: Reinforcement-Tuned MLLMs for Annotation-Efficient Underwater Fish Monitoring via Weakly Supervised Detection and Segmentation</title>
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
   <script>
@@ -93,10 +91,9 @@
         <div class="columns is-centered">
           <div class="column has-text-centered">
             <!-- use smaller title size -->
-            <h1 class="title is-3 publication-title">FishDetector-R1: Unified MLLM-Based Framework with Reinforcement
-              Fine-Tuning for Weakly Supervised Fish Detection, Segmentation, and Counting</h1>
+            <h1 class="title is-3 publication-title">FishDetector-R1: Reinforcement-Tuned MLLMs for Annotation-Efficient Underwater Fish Monitoring via Weakly Supervised Detection and Segmentation</h1>
             <h2 class="subtitle is-4" style="margin-bottom:0.15em;">
-              Under Review
+              MaCVi 2027 @ WACV 2027
             </h2>
             <!-- Featured by NVIDIA Robotics -->
             <!-- pull this up right under the subtitle -->
@@ -114,7 +111,7 @@
               <span class="author-block">
                 <a href="https://song-jingyu.github.io/">Jingyu Song</a><sup>1*</sup>,</span>
               <span class="author-block">
-                <a href="https://www.linkedin.com/in/vedanthk/">Vedanth Kallakuri</a><sup>1</sup>
+                <a href="https://www.linkedin.com/in/vedanthk/">Vedanth Kallakuri</a><sup>1</sup>,
                 <span class="author-block">
                   <a href="https://fieldrobotics.engin.umich.edu/">Katherine A. Skinner</a><sup>1</sup>
                 </span>
@@ -154,32 +151,24 @@
                 </a>
               </span> -->
                 <span class="link-block">
-                  <a href="" class="external-link button is-normal is-rounded is-dark">
+                  <a href="https://arxiv.org/abs/2512.05996" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
                       <i class="ai ai-arxiv"></i>
                     </span>
                     <span>arXiv</span>
                   </a>
                 </span>
-                <!-- Video Link. -->
-                <!-- <span class="link-block">
-                  <a href="" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fab fa-youtube"></i>
-                    </span>
-                    <span>Video</span>
-                  </a>
-                </span> -->
                 <!-- Code Link. -->
                 <span class="link-block">
-                  <a href="" class="external-link button is-normal is-rounded is-dark">
+                  <a class="external-link button is-normal is-rounded is-dark" aria-disabled="true">
                     <span class="icon">
                       <i class="fab fa-github"></i>
                     </span>
                     <span>Code (coming soon)</span>
                   </a>
                 </span>
-                <!-- New Twitter placeholder -->
+                <!-- X/Twitter: add the post URL, then uncomment.
                 <span class="link-block">
                   <a href="" class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
@@ -187,7 +176,7 @@
                     </span>
                     <span>X/Twitter</span>
                   </a>
-                </span>
+                </span> -->
 
                 <!-- New LinkedIn placeholder -->
                 <!-- <span class="link-block">
@@ -245,11 +234,12 @@
   <section class="hero teaser">
     <div class="container is-max-desktop">
       <div class="hero-body">
-        <img src="./static/images/intro_fig_2.svg" alt="FishDetector-R1"
-          style="width: 80%; height: auto; display: block; margin: 0 auto;">
+        <img src="./static/images/intro_fig.webp" alt="FishDetector-R1 teaser"
+          style="width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto;">
         <h2 class="subtitle has-text-centered">
-          We present FishDetector-R1, a unified MLLM-based framework with reinforcement fine-tuning for weakly
-          supervised fish detection, segmentation, and counting.
+          FishDetector-R1 performs weakly supervised fish detection and instance segmentation (with fish counts as a
+          byproduct) from sparse point labels. An RLVR-tuned MLLM produces structured detections, which a frozen
+          SAM 2 converts to pixel-wise instance masks.
         </h2>
       </div>
     </div>
@@ -333,19 +323,17 @@
         <div class="column is-four-fifths">
           <h2 class="title is-3">Abstract</h2>
           <div class="content has-text-justified">
-            Analyzing underwater fish imagery is critical for ecological monitoring but remains difficult due to visual
-            degradation and costly annotations.
-            We introduce <strong>FishDetector-R1</strong>, a unified MLLM-based framework for fish detection,
-            segmentation, and counting under weak supervision.
-            On the DeepFish dataset, our framework achieves substantial gains over baselines, improving AP by 20% and
-            mIoU by 10%, while reducing MAE by 30% and GAME by 35%.
-            These improvements stem from two key components: a novel detect-to-count prompt that enforces spatially
-            consistent detections and counts, and Reinforcement Learning from Verifiable Reward (RLVR) with a
-            complementary scalable paradigm leveraging sparse point labels.
-            Ablation studies further validate the effectiveness of this reward design. Moreover, the improvement
-            generalizes well to other underwater datasets, confirming strong cross-domain robustness.
-            Overall, <strong>FishDetector-R1</strong> provides a reliable and scalable solution for accurate marine
-            visual understanding via weak supervision.
+            Monitoring fish populations requires locating and delineating individual fish, but dense box or mask
+            annotation is too costly for long-term underwater surveys, and turbidity, light scattering, and occlusion
+            degrade conventional detectors. We present <strong>FishDetector-R1</strong>, a two-stage framework that
+            learns underwater fish detection and instance segmentation from a single point per fish. In training, a
+            multimodal large language model (MLLM) is fine-tuned with Reinforcement Learning from Verifiable Rewards
+            (RLVR); the per-image count, which the point labels provide for free, is coupled to the detections as an
+            auxiliary detect-to-count reward that regularizes localization. At inference, the frozen MLLM's boxes and
+            keypoints prompt a frozen SAM 2 to produce instance masks. On DeepFish, FishDetector-R1 raises the
+            detection AP of its Qwen2.5-VL backbone from 48.05 to 60.71 and reaches 93.84 mIoU with point labels only,
+            matching or surpassing standard fully supervised segmentation baselines. Without any target-domain labels,
+            it transfers to SUIM and USIS10K and stays competitive with methods fully supervised on those datasets.
           </div>
         </div>
       </div>
@@ -376,28 +364,35 @@
     \item OceanSim achieves significantly faster rendering speeds compared to alternative simulation engines.
     \item OceanSim maintains a versatile design as an extension to NVIDIA Issac Sim~\cite{issacsim}. By embracing the fast-growing NVIDIA Omniverse ecosystem~\cite{Nvidia_omniverse}, our simulator naturally bridges the gap between robot learning and underwater robotics to facilitate the development and deployment of embodied AI techniques for underwater applications.
     \item OceanSim will be available open-source to allow the research community to contribute in a collaborative paradigm. -->
-            <p>
-              We propose FishDetector-R1, the first unified framework to integrate an MLLM with a segmentation
-              foundation model for comprehensive marine fish analysis (detection, segmentation, and counting) using only
-              weak, point-level supervision.
-            </p>
-            <p>
-              We design a novel joint detect–to-count learning paradigm to adapt foundation models to the challenging
-              underwater domain in a complementary manner.
-              By formulating sparse point labels as verifiable rewards within an RLVR framework, our method enforces
-              spatial and numerical consistency, enabling the generation of high-quality masks from minimal annotation.
-            </p>
-            <p>
-              We conduct extensive quantitative and qualitative experiments on the DeepFish dataset to demonstrate the
-              effectiveness of the proposed FishDetector-R1 pipeline, achieving performance competitive with and even
-              surpassing fully supervised methods. We further validate its strong generalization through zero-shot
-              transfer on another underwater dataset.
-            </p>
+            <ol>
+              <li>
+                <strong>FishDetector-R1</strong>, to our knowledge the first framework to pair an RLVR-tuned MLLM with
+                a segmentation foundation model for annotation-efficient underwater fish monitoring. It produces
+                instance-level detections and masks from point labels alone and reports fish counts as a byproduct.
+              </li>
+              <li>
+                We show that the per-image count, which point labels provide for free, works as an <em>auxiliary</em>
+                verifiable reward for localization. The detect-to-count formulation couples a count reward
+                R<sub>count</sub> and a detection&ndash;count match reward R<sub>match</sub> to the detection reward
+                R<sub>detect</sub>; the format and non-repetition terms follow prior RLVR practice. A detection-only
+                reward often gives semantically different rollouts the same group advantage. The coupled reward
+                separates them and improves detection by 3.6 AP over detection-only training.
+              </li>
+              <li>
+                On the DeepFish benchmark, FishDetector-R1 matches or exceeds representative fully supervised
+                <em>segmentation</em> baselines with point labels only, and stays within 2 mIoU of the strongest fully
+                supervised model. The same model transfers without retraining to SUIM and USIS10K, which differ in
+                species and imaging conditions, much as a monitoring system would be moved to a new site without
+                re-annotation.
+              </li>
+            </ol>
           </div>
         </div>
       </div>
-      <!-- add an image docs/static/images/Overall_Diagram.svg -->
-      <img src="./static/images/pipline_v3.svg" alt="FishDetector-R1 Overview" style="width: 100%; height: auto;">
+      <div style="text-align: center;">
+        <img src="./static/images/pipeline_journal_revise.webp" alt="FishDetector-R1 framework overview" loading="lazy" style="width: 100%; height: auto;">
+        <p style="margin-top: 0.5rem; font-style: italic;"><strong>Overview of the FishDetector-R1 framework.</strong> A two-stage detect-to-count pipeline couples an MLLM (Qwen2.5-VL) with SAM 2 for weakly supervised fish detection and segmentation from point-level labels alone, with the count serving as an auxiliary signal. In Stage 1 (training), GRPO fine-tunes the MLLM policy &pi;<sub>&theta;</sub> via <i>G</i>-sample rollouts that emit structured tokens (<code>&lt;think&gt;</code>, <code>&lt;detection&gt;</code>, <code>&lt;fish_count&gt;</code>); a composite reward (a detection term R<sub>detect</sub>, a count term R<sub>count</sub>, and a detection&harr;count consistency term R<sub>match</sub>, which together couple the two tasks, plus standard format R<sub>format</sub> and non-repetition terms) drives the policy update. In Stage 2 (inference), the fine-tuned MLLM is frozen and emits boxes, keypoints, and a count for each test image, which SAM 2 (pre-trained, frozen) converts into instance masks.</p>
+      </div>
     </div>
   </section>
 
@@ -407,36 +402,22 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column is-full-width">
-          <h2 class="title is-3">Qualitative Results on DeepFish Dataset</h2>
-          <div class="content has-text-justified">
-            <p>
-              The proposed FishDetector-R1 framework achieves state-of-the-art performance on the DeepFish dataset,
-              demonstrating its effectiveness in handling complex underwater environments.
-            </p>
-          </div>
+          <h2 class="title is-3">Qualitative Results on DeepFish</h2>
         </div>
       </div>
-      <div style="text-align: center; margin-bottom: 2rem;">
-        <img src="./static/images/prompt_qualitative.svg" alt="Prompt Qualitative Results"
-          style="width: 100%; height: auto;">
-        <p style="margin-top: 0.5rem; font-style: italic;">Qualitative Comparison between Qwen2.5-VL and
-          FishDetector-R1. On a challenging scene from DeepFish FishLoc, our detect-to-count strategy enables more
-          accurate localization and structured outputs.</p>
+      <div style="text-align: center; margin-bottom: 2.5rem;">
+        <img src="./static/images/qualitative_localization.webp" alt="Localization under crowding" loading="lazy" style="width: 100%; height: auto;">
+        <p style="margin-top: 0.5rem; font-style: italic;"><strong>Localization under crowding: FishDetector-R1 versus the Qwen2.5-VL backbone.</strong> Four crowded DeepFish <i>FishLoc</i> scenes from different habitats. Top: FishDetector-R1. Bottom: the untuned Qwen2.5-VL backbone. Overlays show ground-truth points (red), predicted keypoints (gold), and predicted boxes (blue). FishDetector-R1 gives each fish its own tight box and keypoint even in dense groups; the backbone emits scattered keypoints that miss or merge fish.</p>
+      </div>
+
+      <div style="text-align: center; margin-bottom: 2.5rem;">
+        <img src="./static/images/qualitative_deepfish.webp" alt="Qualitative segmentation on DeepFish FishSeg" loading="lazy" style="width: 100%; height: auto;">
+        <p style="margin-top: 0.5rem; font-style: italic;"><strong>Qualitative segmentation on DeepFish <i>FishSeg</i>.</strong> Each column is a different scene from the benchmark's habitats and in-situ conditions. Top: ground-truth masks. Middle: FishDetector-R1. Bottom: the untuned Qwen2.5-VL backbone. FishDetector-R1 recovers fish extent close to the ground truth on varied backgrounds; the backbone often misses or merges fish.</p>
       </div>
 
       <div style="text-align: center;">
-        <img src="./static/images/seg_quality.svg" alt="Segmentation Quality" style="width: 100%; height: auto;">
-        <p style="margin-top: 0.5rem; font-style: italic;">Detection and segmentation results of FishDetector-R1 across
-          diverse underwater habitats. The model demonstrates robustness to
-          variations in background complexity, lighting conditions, and water color, highlighting its applicability to
-          real-world marine environments.</p>
-      </div>
-
-      <div style="text-align: center; margin-bottom: 2rem;">
-        <img src="./static/images/supp_2.svg" alt="Supplementary Figure 2" style="width: 100%; height: auto;">
-        <p style="margin-top: 0.5rem; font-style: italic;">Qualitative detection results on the DeepFish FishLoc test
-          set. In crowded scenes with many small fish, FishDetector-R1 delivers
-          more accurate counts and tighter localizations. Best viewed in color and zoomed in.</p>
+        <img src="./static/images/prompt_qualitative_4.webp" alt="Structured outputs: FishDetector-R1 versus Qwen2.5-VL" loading="lazy" style="width: 100%; height: auto;">
+        <p style="margin-top: 0.5rem; font-style: italic;">Qualitative Comparison between Qwen2.5-VL and FishDetector-R1. On a challenging scene from DeepFish FishLoc, our detect-to-count strategy enables more accurate localization and structured outputs.</p>
       </div>
 
     </div>
@@ -447,28 +428,18 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column is-full-width">
-          <h2 class="title is-3">Zero-shot Transfer on SUIM Dataset</h2>
+          <h2 class="title is-3">Zero-shot Transfer to SUIM and USIS10K</h2>
           <div class="content has-text-justified">
             <p>
-              Qualitative results on the SUIM dataset.
-              <strong>(a)</strong> Our model generalizes to the SUIM domain and successfully identifies fish species
-              that share visual similarities with those in DeepFish.
-              <strong>(b)</strong> Visualization of additional fish and vertebrate categories present in SUIM but absent
-              in DeepFish, demonstrating the model's cross-domain adaptability and retention of original MLLM-level
-              generalizability.
+              Without any target-domain labels, FishDetector-R1 transfers to SUIM and USIS10K and stays competitive
+              with methods fully supervised on those datasets.
             </p>
           </div>
         </div>
       </div>
-      <div class="subplot-container" style="width: 100%; display: flex; flex-direction: column; gap: 10px;">
-        <div style="text-align: center;">
-          <img src="./static/images/SUIM_seg_v2.svg" alt="Subplot 1" style="width: 100%; height: auto;">
-          <p style="margin-top: 0.5rem; font-weight: bold;">(a)</p>
-        </div>
-        <div style="text-align: center;">
-          <img src="./static/images/SUIM_Fish_v2.svg" alt="Subplot 2" style="width: 100%; height: auto;">
-          <p style="margin-top: 0.5rem; font-weight: bold;">(b)</p>
-        </div>
+      <div style="text-align: center;">
+        <img src="./static/images/qualitative_zeroshot_2.webp" alt="Zero-shot transfer to SUIM and USIS10K" loading="lazy" style="width: 100%; height: auto;">
+        <p style="margin-top: 0.5rem; font-style: italic;"><strong>Zero-shot qualitative transfer to SUIM (top two rows) and USIS10K (bottom two rows).</strong> For each dataset we show ground-truth masks above FishDetector-R1 predictions, on scenes whose species and imaging conditions are absent from DeepFish. The model segments fish in both unseen domains without any change to the prompt or the weights.</p>
       </div>
     </div>
   </section>
@@ -476,7 +447,14 @@
   <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
       <h2 class="title">BibTeX</h2>
-      <pre><code>@article{liu2025fishdetector,
+      <pre><code>@inproceedings{liu2027fishdetector,
+  title={FishDetector-R1: Reinforcement-Tuned MLLMs for Annotation-Efficient Underwater Fish Monitoring via Weakly Supervised Detection and Segmentation},
+  author={Liu, Yi and Song, Jingyu and Kallakuri, Vedanth and Skinner, Katherine A.},
+  booktitle={Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) Workshops},
+  year={2027}
+}
+
+@article{liu2025fishdetector,
   title={FishDetector-R1: Unified MLLM-Based Framework with Reinforcement Fine-Tuning for Weakly Supervised Fish Detection, Segmentation, and Counting},
   author={Liu, Yi and Song, Jingyu and Kallakuri, Vedanth and Skinner, Katherine A},
   journal={arXiv preprint arXiv:2512.05996},
